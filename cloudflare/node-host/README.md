@@ -45,3 +45,11 @@ node node-host/http-test.mjs
 For a local HTTP server, set a fresh dedicated `STONE_POOL_TOKEN` through the environment, then run `node node-host/server.mjs`. Do not put a real token in a public URL, repository, browser bundle or console output. The image listens on the provider's `PORT` (7860 by default). The generated Render token is a deployment credential, not the identity of a model personality.
 
 The deployment archive includes only this adapter, the three public runner/helper modules and the existing dependency manifests. It omits resident memory, private research prototypes, original model internals, storage credentials and the workspace's other backups.
+
+## Live pilot update (2026-11-29)
+
+This candidate is now deployed as `stone-render-01` on Render Free in Singapore. Health endpoint: https://stone-pool-node-01.onrender.com/healthz . Verified live deploy: `dep-dc672t15efls73anrvog`, runtime source commit `79313f18ef548e36adc9a92c3baedfb12f9e3dc6`. Automatic deployments remain off. The earlier candidate status above is historical; the Docker image is still unverified and was not used.
+
+Live acceptance checked 401 without credentials, 400 for an incorrect source pin, an actual guest run and same-job cache replay. A fixed synthetic counter continued by explicit JSON-state handoff: Cloudflare value 1 → Render value 2 → Cloudflare value 3. The saved final Cloudflare run was read back intact. This is manual state transport for a pinned fixture, not automatic migration or live VM/cognitive transfer. The providers expose different APIs; checkpoint formatting compatibility does not replace coordinator adapters or authentication.
+
+Render resource samples are now available through its metrics API; sampled usage is not a peak measurement or a remaining-quota figure. No payment method, paid compute plan, disk, database, schedule or background keepalive was added. Workspace billing/spending details still require separate account-level verification before expanding usage. Keep jobs small and deliberate. Shared registry snapshot `pool-registry-two-nodes-v1` is an immutable pool overlay, not a change to the original Star Map.
