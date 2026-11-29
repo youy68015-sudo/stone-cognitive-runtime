@@ -1,0 +1,29 @@
+{
+  "name": "stone-dock-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "pretest": "node tools/build-stone-core.js",
+    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "test:workerd": "npm run build && node --test test-runtime/*.test.js",
+    "test:tablet": "npm run build && node --test test-tablet/*.test.js",
+    "build": "node tools/build-stone-core.js && wrangler deploy --dry-run --outdir dist",
+    "dev": "wrangler dev --local",
+    "secrets:create": "node tools/create-snow-secrets.js",
+    "live-check": "node tools/live-check.js",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@smithy/hash-node": "4.5.2",
+    "@smithy/protocol-http": "5.6.2",
+    "@smithy/signature-v4": "5.7.5",
+    "miniflare": "5.20261123.1-beta",
+    "playwright-core": "1.65.1",
+    "wrangler": "4.168.0"
+  },
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "1.4.0",
+    "@jitl/quickjs-wasmfile-release-sync": "0.32.0",
+    "quickjs-emscripten-core": "0.32.0"
+  }
+}
