@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: stone-portable-node
+    runtime: node
+    plan: free
+    rootDir: cloudflare
+    buildCommand: npm ci --omit=dev --ignore-scripts
+    startCommand: node --max-old-space-size=64 node-host/server.mjs
+    healthCheckPath: /healthz
+    autoDeployTrigger: "off"
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: STONE_POOL_TOKEN
+        generateValue: true
+      - key: STONE_POOL_NODE_ID
+        value: stone-portable-01
